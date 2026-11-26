@@ -46,7 +46,10 @@ export const AuthProvider = ({ children }) => {
       const { data } = await axios.post(`/api/auth/${state}`, credentials);
       if (data.success) {
         // backend returns data.token and data.userData (or user)
-        const userData = data.userData || data.user || null;
+        const responseUser = data.userData || data.user || null;
+        const userData = responseUser
+          ? { ...responseUser, _id: responseUser._id || responseUser.id }
+          : null;
         setAuthUser(userData);
         setToken(data.token);
         localStorage.setItem("token", data.token);

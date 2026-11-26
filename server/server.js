@@ -86,8 +86,13 @@ io.on("connection", (socket) => {
 app.use("/api/auth", userRouter);
 app.use("/api/messages", messageRouter);
 
-// connect to DB then start server
-await connectDB();
+// connect to DB before accepting requests
+try {
+  await connectDB();
+} catch (error) {
+  console.error("Server startup failed:", error.message);
+  process.exit(1);
+}
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
